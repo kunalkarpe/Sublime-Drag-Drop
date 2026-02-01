@@ -14,13 +14,11 @@ interface IDroppedImageSchema {
 }
 interface IImageStoreSchema {
     defaultImage: IImageProps[]
-    uploadedImage: IImageProps[]
     droppedImage: IDroppedImageSchema[]
 
     draggedImageId: number | null
 
     startDrag: (id: number) => void
-    uploadImage: (image: IImageProps) => void
     handleDroppedImage: (id: number | string) => void
     updateLayout: (layouts: Layout) => void
     removeDroppedImage: (id: string) => void

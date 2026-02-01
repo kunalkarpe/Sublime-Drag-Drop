@@ -16,18 +16,11 @@ const imageStore: StateCreator<
         { id: 5, image: Img5 },
         { id: 6, image: Img6 },
     ],
-    uploadedImage: [],
     droppedImage: [],
 
     draggedImageId: null,
     startDrag: (id: number) => set({ draggedImageId: id }),
 
-    uploadImage: (image) => {
-        console.log(image)
-        return set((state) => ({
-            defaultImage: [...state.defaultImage, image]
-        }))
-    },
     handleDroppedImage: (id) => {
         const image = get().defaultImage.find(
             (img) => +img.id === +id
