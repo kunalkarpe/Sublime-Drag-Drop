@@ -6,6 +6,7 @@ import "react-resizable/css/styles.css"
 import useImageStore from "../../store/useImageStore"
 import { UiButton, UiImageInput } from "../../Ui"
 const ResponsiveGridLayout = WidthProvider(GridLayout)
+
 const Home = () => {
     const defaultImage = useImageStore((s) => s.defaultImage)
     const draggedImageId = useImageStore((s) => s.draggedImageId)
