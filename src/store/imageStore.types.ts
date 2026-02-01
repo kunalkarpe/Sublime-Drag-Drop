@@ -23,5 +23,7 @@ interface IImageStoreSchema {
     uploadImage: (image: IImageProps) => void
     handleDroppedImage: (id: number | string) => void
     updateLayout: (layouts: Layout) => void
+    removeDroppedImage: (id: string) => void
+
 }
 export type { IImageProps, IDroppedImageSchema, IImageStoreSchema }

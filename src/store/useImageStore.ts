@@ -23,11 +23,11 @@ const imageStore: StateCreator<
     startDrag: (id: number) => set({ draggedImageId: id }),
 
     uploadImage: (image) => {
+        console.log(image)
         return set((state) => ({
             defaultImage: [...state.defaultImage, image]
         }))
     },
-    // DROP IMAGE INTO GRID
     handleDroppedImage: (id) => {
         const image = get().defaultImage.find(
             (img) => +img.id === +id
@@ -53,6 +53,27 @@ const imageStore: StateCreator<
             draggedImageId: null,
         }))
     },
+    removeDroppedImage: (id: string) => {
+        const dropped = get().droppedImage.find(
+            (img) => img.i === id
+        )
+
+        if (!dropped) return
+
+        set((state) => ({
+            droppedImage: state.droppedImage.filter(
+                (img) => img.i !== id
+            ),
+            defaultImage: [
+                ...state.defaultImage,
+                {
+                    id: Number(dropped.i),
+                    image: dropped.image,
+                },
+            ],
+        }))
+    },
+
     updateLayout: (layouts) =>
         set((state) => {
             let hasChanged = false
