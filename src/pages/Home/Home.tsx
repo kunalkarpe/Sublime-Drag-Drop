@@ -50,7 +50,7 @@ const Home = () => {
 
                 {/* Right panel */}
                 <div
-                    className="w-full overflow-y-auto h-[calc(100vh-150px)] rounded-md px-4 no-scrollbar bg-gray-100"
+                    className="w-full overflow-y-auto h-[calc(100vh-120px)] rounded-md px-4 no-scrollbar bg-gray-100"
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={() => {
                         if (draggedImageId) handleDroppedImage(draggedImageId)

@@ -17,7 +17,6 @@ const imageStore: StateCreator<
         { id: 6, image: Img6 },
     ],
     droppedImage: [],
-
     draggedImageId: null,
     startDrag: (id: number) => set({ draggedImageId: id }),
 
@@ -67,7 +66,8 @@ const imageStore: StateCreator<
         }))
     },
 
-    updateLayout: (layouts) =>
+    updateLayout: (layouts) => {
+        console.log(layouts)
         set((state) => {
             let hasChanged = false
 
@@ -90,7 +90,8 @@ const imageStore: StateCreator<
             if (!hasChanged) return state
 
             return { droppedImage: updated }
-        }),
+        })
+    },
 })
 
 const useImageStore = create(
